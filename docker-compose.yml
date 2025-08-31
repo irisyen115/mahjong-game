@@ -1,0 +1,10 @@
+version: '3.8'
+
+services:
+  mahjong-app:
+    build: .
+    container_name: mahjong-app
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: bash -c "mvn clean compile exec:java -Dexec.mainClass=com.example.mahjong.MahjongGame; tail -f /dev/null"
