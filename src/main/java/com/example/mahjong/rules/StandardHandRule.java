@@ -8,4 +8,8 @@ public class StandardHandRule implements RuleEngine {
     public boolean isWinningHand(Hand hand) {
         return hand.getTiles().size() % 3 == 2;
     }
+    @Override
+    public int getInitialHandSize() {
+        return 13;
+    }
 }
