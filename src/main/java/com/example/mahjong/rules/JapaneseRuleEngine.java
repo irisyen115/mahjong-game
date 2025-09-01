@@ -6,12 +6,11 @@ public class JapaneseRuleEngine implements RuleEngine {
 
     @Override
     public boolean isWinningHand(Hand hand) {
-        // 判胡邏輯...
-        return false; // placeholder
+        return false;
     }
 
     @Override
     public int getInitialHandSize() {
-        return 13; // 日本麻將 13 張
+        return 13;
     }
 }

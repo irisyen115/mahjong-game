@@ -24,8 +24,7 @@ public class Tile {
         if (!kind.isNumbered()) {
             throw new UnsupportedOperationException("非數字牌無法取 number: " + name);
         }
-        // 從字串前綴解析數字
-        String digits = name.replaceAll("\\D+", ""); // 去掉非數字
+        String digits = name.replaceAll("\\D+", "");
         if (digits.isEmpty()) {
             throw new IllegalArgumentException("Invalid tile name for numbered tile: " + name);
         }

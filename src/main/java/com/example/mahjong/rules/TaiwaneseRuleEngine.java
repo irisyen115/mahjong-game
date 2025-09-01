@@ -15,12 +15,11 @@ public class TaiwaneseRuleEngine implements RuleEngine {
         TileCounter counter = new TileCounter(tiles);
         Map<String, Boolean> memo = new HashMap<>();
 
-        // 嘗試每一對作為雀頭
         for (Tile t : counter.keySet()) {
             if (counter.get(t) >= 2) {
-                counter.remove(t, 2); // 移除對子
+                counter.remove(t, 2);
                 if (canFormMelds(counter, memo)) return true;
-                counter.add(t, 2); // 回溯
+                counter.add(t, 2);
             }
         }
 
@@ -39,18 +38,16 @@ public class TaiwaneseRuleEngine implements RuleEngine {
         if (memo.containsKey(key)) return memo.get(key);
 
         for (Tile first : counter.keySet()) {
-            // 嘗試刻子
             if (counter.get(first) >= 3) {
                 counter.remove(first, 3);
                 if (canFormMelds(counter, memo)) {
-                    counter.add(first, 3); // 回溯
+                    counter.add(first, 3);
                     memo.put(key, true);
                     return true;
                 }
-                counter.add(first, 3); // 回溯
+                counter.add(first, 3);
             }
 
-            // 嘗試順子（僅限萬筒條）
             if (first.getKind().isNumbered()) {
                 int val = first.getNumber();
                 String kind = first.getKind().name();
@@ -73,7 +70,7 @@ public class TaiwaneseRuleEngine implements RuleEngine {
 
                     counter.add(first, 1);
                     counter.add(second, 1);
-                    counter.add(third, 1); // 回溯
+                    counter.add(third, 1);
                 }
             }
         }
